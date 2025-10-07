@@ -1327,13 +1327,26 @@
           payment_date_input: "payment-date",
         };
 
+        /**
+         * @description Displays a loading overlay.
+         * @returns {void}
+         */
         function showLoader() {
           loadingOverlay.classList.remove("hidden");
         }
+
+        /**
+         * @description Hides the loading overlay.
+         * @returns {void}
+         */
         function hideLoader() {
           loadingOverlay.classList.add("hidden");
         }
 
+        /**
+         * @description Toggles the visibility of the country flags in the invoice header based on the checkbox state.
+         * @returns {void}
+         */
         function toggleFlags() {
           const showFlagsCheckbox = document.getElementById("show-flags");
           const flagLeft = document.getElementById("flag-left");
@@ -1349,12 +1362,21 @@
           }
         }
 
+        /**
+         * @description Changes the flag image in the header based on the selected country.
+         * @returns {void}
+         */
         function changeFlagDesign() {
           const countrySelect = document.getElementById("country-select");
           const selectedCountry = countrySelect.value;
           const flagLeft = document.getElementById("flag-left");
           const flagRight = document.getElementById("flag-right");
           const flagPath = `flags/${selectedCountry}.svg`;
+          /**
+           * @description Ensures that an img element exists within a container, creating it if necessary.
+           * @param {HTMLElement} container - The container to check for an image.
+           * @returns {HTMLImageElement} The image element.
+           */
           function ensureImg(container) {
             let img = container.querySelector("img.flag-img");
             if (!img) {
@@ -1382,6 +1404,10 @@
           }
         }
 
+        /**
+         * @description Draws a randomized, cursive-style signature on the canvas based on the parent's name.
+         * @returns {void}
+         */
         function drawSignature() {
           const nameInput = document.getElementById("parent_name");
           let name = nameInput.value || "Signature";
@@ -1426,6 +1452,10 @@
             });
         }
 
+        /**
+         * @description Updates the invoice preview with the data entered in the form fields.
+         * @returns {void}
+         */
         function updateInvoice() {
           for (const formId in mapping) {
             const formElement = document.getElementById(formId);
@@ -1442,6 +1472,12 @@
           drawSignature();
         }
 
+        /**
+         * @description Formats a number as a currency string with the correct symbol and formatting.
+         * @param {number|string} amount - The numeric amount to format.
+         * @param {string} [currencyCode="INR"] - The currency code (e.g., "INR", "USD").
+         * @returns {string} The formatted currency string.
+         */
         function formatAmount(amount, currencyCode = "INR") {
           const currency = currencyMap[currencyCode] || currencyMap["INR"];
           const numAmount = parseFloat(
@@ -1462,6 +1498,12 @@
           }
         }
 
+        /**
+         * @description Converts a number to its word representation for the specified currency.
+         * @param {number|string} num - The number to convert.
+         * @param {string} [currencyCode="INR"] - The currency code.
+         * @returns {string} The number in words, followed by the currency name.
+         */
         function numberToWords(num, currencyCode = "INR") {
           const currency = currencyMap[currencyCode] || currencyMap["INR"];
           const a = [
@@ -1531,6 +1573,10 @@
           return str.trim() + ` ${currency.name} Only`;
         }
 
+        /**
+         * @description Handles the currency selection change event, updating the amount and words accordingly.
+         * @returns {void}
+         */
         function handleCurrencyChange() {
           const currencySelect = document.getElementById("currency-select");
           const selectedCurrency = currencySelect.value;
@@ -1564,6 +1610,10 @@
           }
         }
 
+        /**
+         * @description Populates the form with randomized data for quick invoice generation.
+         * @returns {void}
+         */
         function generateRandomData() {
           const getRandomItem = (arr) =>
             arr[Math.floor(Math.random() * arr.length)];
@@ -1636,6 +1686,10 @@
           updateInvoice();
         }
 
+        /**
+         * @description Asynchronously generates a specified number of invoices with random data and downloads them as a ZIP file.
+         * @returns {Promise<void>}
+         */
         async function autoGenerateMultipleInvoices() {
           const studentCount = parseInt(studentCountInput.value);
           if (studentCount < 1 || studentCount > 20) {
@@ -1709,6 +1763,10 @@
           }
         }
 
+        /**
+         * @description Generates a complete set of random invoice data.
+         * @returns {object} An object containing all the data fields for a single invoice.
+         */
         function generateRandomInvoiceData() {
           const getRandomItem = (arr) =>
             arr[Math.floor(Math.random() * arr.length)];
@@ -1806,6 +1864,11 @@
           };
         }
 
+        /**
+         * @description Creates a temporary, off-screen invoice element populated with data for capturing.
+         * @param {object} data - The invoice data object.
+         * @returns {Promise<{container: HTMLElement, target: HTMLElement}>} A promise that resolves with the temporary container and the cloned invoice element.
+         */
         async function createTempInvoice(data) {
           // Match the exact rendered size of the on-screen invoice for consistent exports
           const liveInvoice = document.getElementById("invoice-to-export");
@@ -1838,6 +1901,12 @@
           return { container: tempContainer, target: clonedInvoice };
         }
 
+        /**
+         * @description Populates a cloned invoice element with the provided data.
+         * @param {HTMLElement} invoiceElement - The cloned invoice HTML element.
+         * @param {object} data - The data to populate the invoice with.
+         * @returns {void}
+         */
         function updateInvoiceWithData(invoiceElement, data) {
           // Update all the fields with the provided data
           const fields = {
@@ -1880,6 +1949,11 @@
           }
         }
 
+        /**
+         * @description Applies the selected country's flag to a cloned invoice element.
+         * @param {HTMLElement} clonedInvoice - The cloned invoice element.
+         * @returns {void}
+         */
         function applyFlagsToClonedInvoice(clonedInvoice) {
           const showFlagsCheckbox = document.getElementById("show-flags");
           const countrySelect = document.getElementById("country-select");
@@ -1912,6 +1986,12 @@
           }
         }
 
+        /**
+         * @description Draws a signature on the canvas of a cloned invoice.
+         * @param {HTMLElement} clonedInvoice - The cloned invoice element.
+         * @param {string} parentName - The name of the parent/guardian for the signature.
+         * @returns {Promise<void>}
+         */
         async function applySignatureToClonedInvoice(
           clonedInvoice,
           parentName
@@ -1953,6 +2033,11 @@
           }
         }
 
+        /**
+         * @description Compiles multiple generated invoices into a single ZIP file for download.
+         * @param {Array<object>} invoices - An array of invoice objects, each containing canvas, data, and filename.
+         * @returns {Promise<void>}
+         */
         async function downloadMultipleInvoices(invoices) {
           try {
             const zip = new JSZip();
@@ -2022,6 +2107,11 @@
           }
         }
 
+        /**
+         * @description Handles the file upload event for the institution's logo.
+         * @param {Event} event - The file input change event.
+         * @returns {void}
+         */
         function handleLogoUpload(event) {
           const file = event.target.files[0];
           if (file) {
@@ -2035,6 +2125,10 @@
           }
         }
 
+        /**
+         * @description Captures the current state of the invoice preview as an HTML canvas element.
+         * @returns {Promise<HTMLCanvasElement>} A promise that resolves with the captured canvas.
+         */
         async function captureInvoiceCanvas() {
           const invoiceElement = document.getElementById("invoice-to-export");
           const logoImg = document.getElementById("invoice-logo");
@@ -2065,6 +2159,10 @@
           }
         }
 
+        /**
+         * @description Downloads the current invoice as a PDF file.
+         * @returns {Promise<void>}
+         */
         async function downloadAsPdf() {
           showLoader();
           try {
@@ -2104,6 +2202,10 @@
           }
         }
 
+        /**
+         * @description Downloads the current invoice as a PNG image file.
+         * @returns {Promise<void>}
+         */
         async function downloadAsImage() {
           showLoader();
           try {
@@ -2127,6 +2229,10 @@
           }
         }
 
+        /**
+         * @description Downloads the current invoice as a ZIP file containing both PDF and PNG versions.
+         * @returns {Promise<void>}
+         */
         async function downloadAsZip() {
           showLoader();
           try {
